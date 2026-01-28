@@ -1,0 +1,1167 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- SEO Básico -->
+    <meta name="description" content="Rueda Libre - La mejor tienda de skate y escuela en Colombia. Maderos, ruedas, trucks y clases personalizadas en Donmatías. Envíos a todo el país.">
+    <meta name="keywords" content="skate colombia, tienda skate, clases skate donmatias, maderos, trucks, ruedas skate">
+    <meta name="author" content="Rueda Libre Skate Shop">
+    
+    <!-- SEO Social (Open Graph) - Vital para WhatsApp/Facebook -->
+    <meta property="og:title" content="Rueda Libre | Cultura Skate Colombia 🇨🇴">
+    <meta property="og:description" content="Tienda especializada y escuela de skate. Encuentra maderos, repuestos y clases personalizadas en Donmatías. ¡Únete a la familia!">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1520045864981-8c4834d644bd?q=80&w=1200&auto=format&fit=crop"> <!-- Imagen representativa para compartir -->
+    <meta property="og:url" content="https://ruedalibre.co">
+    <meta property="og:type" content="website">
+    
+    <!-- Favicon (Icono de Pestaña) -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛹</text></svg>">
+
+    <title>Rueda Libre | Cultura Skate Colombia</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Fuentes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;700;900&display=swap" rel="stylesheet">
+
+    <!-- Schema Markup (JSON-LD) para Google Local Business -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SportsActivityLocation",
+      "name": "Rueda Libre Skate School & Shop",
+      "image": "https://images.unsplash.com/photo-1564982752979-3f7bc974d29a",
+      "telephone": "+57 300 123 4567",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Calle 10 # 45-67",
+        "addressLocality": "Donmatías",
+        "addressRegion": "Antioquia",
+        "addressCountry": "CO"
+      },
+      "priceRange": "$$",
+      "description": "Escuela de skate y tienda especializada en Donmatías, Colombia."
+    }
+    </script>
+    
+    <!-- Configuración Tailwind -->
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              display: ['Anton', 'sans-serif'],          
+              body: ['Inter', 'sans-serif'],  
+            },
+            colors: {
+              'navy': '#0c4a6e',      // Azul Océano Profundo
+              'royal': '#0ea5e9',     // Azul Cielo Vibrante
+              'yellow-pop': '#facc15', // Amarillo Seguridad
+              'paper': '#ffffff',     
+              'concrete': '#f0f9ff',
+              'whatsapp': '#25D366',  // Verde WhatsApp Oficial
+            },
+            boxShadow: {
+                'sharp': '5px 5px 0px 0px #0c4a6e',
+                'sharp-white': '5px 5px 0px 0px #ffffff',
+                'sharp-hover': '2px 2px 0px 0px #0c4a6e',
+                'sharp-yellow': '6px 6px 0px 0px #facc15',
+            },
+            animation: {
+                'toast-in': 'slideInRight 0.3s cubic-bezier(0.25, 0.8, 0.25, 1)',
+                'toast-out': 'fadeOutRight 0.3s forwards',
+                'marquee': 'marquee 40s linear infinite', 
+                'spin-slow': 'spin 3s linear infinite',
+                'breathe': 'breathe 2s ease-in-out infinite',
+                'slide-up-fade': 'slideUpFade 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+            },
+            keyframes: {
+                slideInRight: {
+                    '0%': { transform: 'translateX(100%)', opacity: '0' },
+                    '100%': { transform: 'translateX(0)', opacity: '1' },
+                },
+                fadeOutRight: {
+                    '0%': { opacity: '1' },
+                    '100%': { transform: 'translateX(20px)', opacity: '0' },
+                },
+                marquee: {
+                    '0%': { transform: 'translateX(0%)' },
+                    '100%': { transform: 'translateX(-100%)' },
+                },
+                breathe: {
+                    '0%, 100%': { opacity: '1' },
+                    '50%': { opacity: '0.6' },
+                },
+                slideUpFade: {
+                    '0%': { transform: 'translateY(40px)', opacity: '0' },
+                    '100%': { transform: 'translateY(0)', opacity: '1' },
+                }
+            }
+          }
+        }
+      }
+    </script>
+    
+    <style>
+        /* Scroll Smooth nativo */
+        html { scroll-behavior: smooth; }
+
+        body { 
+            background-color: #ffffff; 
+            color: #0c4a6e;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+        
+        .loading-active {
+            overflow: hidden;
+            height: 100vh;
+        }
+
+        .bg-texture::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.04'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .font-display { letter-spacing: 0.02em; text-transform: uppercase; }
+
+        /* Dropdown Menu Animation */
+        .group:hover .group-hover\:block {
+            display: block;
+            animation: fadeIn 0.2s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Botones Sólidos */
+        .btn-solid {
+            background-color: #0c4a6e;
+            color: white;
+            border: 2px solid #0c4a6e;
+            transition: all 0.2s ease;
+            box-shadow: 6px 6px 0px #facc15;
+            font-weight: 900;
+            letter-spacing: 0.05em;
+        }
+        .btn-solid:hover {
+            transform: translate(2px, 2px);
+            box-shadow: 4px 4px 0px #facc15;
+        }
+
+        /* Botones Outline */
+        .btn-outline {
+            background-color: #ffffff;
+            color: #0c4a6e;
+            border: 2px solid #0c4a6e;
+            transition: all 0.2s ease;
+            box-shadow: 6px 6px 0px #0ea5e9;
+            font-weight: 900;
+            letter-spacing: 0.05em;
+        }
+        .btn-outline:hover {
+            transform: translate(2px, 2px);
+            box-shadow: 4px 4px 0px #0ea5e9;
+            background-color: #f0f9ff;
+        }
+        .btn-outline:active {
+            transform: translate(6px, 6px);
+            box-shadow: none;
+        }
+
+        /* Nav Links */
+        .nav-link {
+            position: relative;
+            font-weight: 700;
+            padding: 0.5rem 0;
+        }
+        .nav-link::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background-color: #0ea5e9;
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::before { width: 100%; }
+        .nav-link:hover { color: #0ea5e9; }
+
+        .tape-effect {
+            position: absolute;
+            width: 120px;
+            height: 35px;
+            background-color: rgba(250, 204, 21, 0.85);
+            transform: rotate(-30deg);
+            top: -15px;
+            left: -35px;
+            z-index: 20;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+            backdrop-filter: blur(1px);
+        }
+        .photo-frame {
+            background: white;
+            padding: 10px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 8px 8px 0px rgba(15, 23, 42, 0.1);
+        }
+        
+        /* Dropdown Item */
+        .dropdown-item {
+            display: block;
+            padding: 0.75rem 1.5rem;
+            color: #0c4a6e;
+            font-weight: 600;
+            transition: all 0.2s;
+            border-left: 3px solid transparent;
+        }
+        .dropdown-item:hover {
+            background-color: #f0f9ff;
+            border-left-color: #0ea5e9;
+            color: #0ea5e9;
+        }
+
+        /* Modal Styles */
+        .modal-enter { opacity: 0; transform: scale(0.95); }
+        .modal-enter-active { opacity: 1; transform: scale(1); transition: all 0.3s ease-out; }
+        .modal-exit { opacity: 1; transform: scale(1); }
+        .modal-exit-active { opacity: 0; transform: scale(0.95); transition: all 0.2s ease-in; }
+        
+        /* FAQ Accordion */
+        details > summary { list-style: none; }
+        details > summary::-webkit-details-marker { display: none; }
+
+        /* Loading Screen Animation */
+        .loading-bar-fill {
+            width: 0%;
+            transition: width 2s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+    </style>
+</head>
+<!-- Fondo limpio sin puntos, solo textura -->
+<body class="flex flex-col min-h-screen selection:bg-yellow-pop selection:text-navy bg-texture relative loading-active" id="main-body">
+
+    <!-- PANTALLA DE CARGA (OPTIMIZADA ANTI-BLOQUEO) -->
+    <div id="loading-screen" class="fixed inset-0 z-[100] bg-navy flex flex-col items-center justify-center transition-opacity duration-700 ease-out">
+        <div class="relative">
+            <!-- Anillo de Carga Minimalista -->
+            <div class="absolute inset-0 border-4 border-white/10 rounded-full"></div>
+            <div class="absolute inset-0 border-4 border-t-yellow-pop border-r-transparent border-b-transparent border-l-transparent rounded-full animate-spin"></div>
+            
+            <!-- Logo Central -->
+            <div class="w-32 h-32 flex items-center justify-center relative z-10">
+                <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="currentColor" class="text-white">
+                    <path d="M22,9c0-1.1-0.9-2-2-2H4C2.9,7,2,7.9,2,9v1c0,1.1,0.9,2,2,2h0.1c0.2-1.1,1.2-2,2.4-2s2.2,0.9,2.4,2h6.2c0.2-1.1,1.2-2,2.4-2
+                    s2.2,0.9,2.4,2H20c1.1,0,2-0.9,2-2V9z"/>
+                    <circle cx="6.5" cy="14" r="2" />
+                    <circle cx="17.5" cy="14" r="2" />
+                </svg>
+            </div>
+        </div>
+
+        <!-- Tipografía con efecto Breathe -->
+        <h1 class="font-display text-5xl md:text-7xl text-white tracking-[0.1em] mt-8 animate-breathe">
+            RUEDA <span class="text-transparent bg-clip-text bg-gradient-to-r from-yellow-pop to-royal">LIBRE</span>
+        </h1>
+        
+        <!-- Frase Motivacional Aleatoria -->
+        <p id="loading-quote" class="text-gray-400 font-body text-sm tracking-[0.2em] mt-4 uppercase opacity-80 h-6 text-center animate-slide-up-fade" style="animation-delay: 0.3s;">
+            <!-- Se llena con JS -->
+        </p>
+    </div>
+
+    <!-- NOTIFICACIÓN ESTILO CARTA (PROMO) -->
+    <div id="promo-card" class="fixed bottom-6 left-6 z-40 max-w-xs w-full transform translate-y-[150%] transition-transform duration-700 ease-out hidden md:block">
+        <div class="bg-white border-l-8 border-yellow-pop shadow-2xl p-5 relative overflow-hidden group">
+            <!-- Botón cerrar -->
+            <button onclick="closePromo()" class="absolute top-2 right-2 text-gray-300 hover:text-navy transition focus:outline-none">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+            </button>
+            
+            <!-- Decoración de fondo -->
+            <div class="absolute -right-4 -bottom-4 text-8xl opacity-5 select-none pointer-events-none">🔥</div>
+            
+            <h4 class="font-display text-xl text-navy mb-2 flex items-center gap-2">
+                ¡HOLA SKATER! 🤙
+            </h4>
+            <p class="text-xs text-slate-600 mb-4 leading-relaxed font-medium">
+                ¿Buscas mejorar tu nivel o armar tu setup soñado? <br>
+                Tenemos <span class="text-royal font-bold">clases personalizadas</span> y el mejor hardware.
+            </p>
+            
+            <div class="flex gap-2">
+                <button onclick="changeSection('clases'); closePromo()" class="flex-1 bg-navy text-white text-[10px] font-bold py-2 uppercase hover:bg-royal transition tracking-wider">
+                    Ir a Clases 🎓
+                </button>
+                <button onclick="showShop('todo'); closePromo()" class="flex-1 bg-white text-navy border border-navy text-[10px] font-bold py-2 uppercase hover:bg-yellow-pop hover:border-yellow-pop transition tracking-wider">
+                    Ver Tienda 🛒
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- CANVAS GLOBAL DE PARTÍCULAS -->
+    <canvas id="global-particles" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+    <!-- BOTÓN FLOTANTE WHATSAPP -->
+    <a href="https://api.whatsapp.com/send?phone=573001234567&text=Hola%20Rueda%20Libre!%20Tengo%20una%20duda." target="_blank" class="fixed bottom-6 right-6 z-50 group">
+        <div class="bg-whatsapp text-white px-5 py-3 rounded-full shadow-2xl flex items-center gap-3 hover:-translate-y-1 transition-all duration-300 hover:shadow-sharp border-2 border-navy">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+            </svg>
+            <span class="font-display text-lg tracking-wide">ESCRÍBENOS</span>
+            
+            <!-- Notificación 'En línea' -->
+            <span class="absolute -top-1 -right-1 flex h-4 w-4">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-4 w-4 bg-red-500 border-2 border-white"></span>
+            </span>
+        </div>
+    </a>
+
+    <!-- Top Bar -->
+    <div class="bg-yellow-pop text-navy text-xs md:text-sm font-bold font-body text-center py-2 uppercase tracking-widest z-50 border-b-2 border-navy relative">
+        🇨🇴 Envíos a todo Colombia | Clases gratis los domingos en el Park
+    </div>
+
+    <!-- Header -->
+    <header class="sticky top-0 z-40 w-full bg-navy border-b-4 border-yellow-pop shadow-xl">
+        <nav class="container mx-auto px-6 h-24 flex justify-between items-center relative">
+            
+            <!-- Logo -->
+            <a href="#" onclick="changeSection('home')" class="flex items-center gap-3 group">
+                <div class="bg-white text-navy w-12 h-12 flex items-center justify-center border-2 border-white group-hover:bg-yellow-pop group-hover:border-yellow-pop transition-colors rounded-sm shadow-lg">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="currentColor" class="transform -rotate-12 group-hover:rotate-0 transition-transform duration-300">
+                        <path d="M22,9c0-1.1-0.9-2-2-2H4C2.9,7,2,7.9,2,9v1c0,1.1,0.9,2,2,2h0.1c0.2-1.1,1.2-2,2.4-2s2.2,0.9,2.4,2h6.2c0.2-1.1,1.2-2,2.4-2
+                        s2.2,0.9,2.4,2H20c1.1,0,2-0.9,2-2V9z"/>
+                        <circle cx="6.5" cy="14" r="2" />
+                        <circle cx="17.5" cy="14" r="2" />
+                    </svg>
+                </div>
+                <div class="flex flex-col leading-none">
+                    <h1 class="font-display text-4xl text-white tracking-tighter group-hover:text-yellow-pop transition-colors">RUEDA<span class="text-yellow-pop">LIBRE</span></h1>
+                    <span class="text-[10px] font-bold tracking-[0.3em] text-gray-400 uppercase">Skate School</span>
+                </div>
+            </a>
+
+            <!-- Desktop Menu -->
+            <div class="hidden lg:flex items-center gap-8">
+                
+                <!-- DROPDOWN TIENDA -->
+                <div class="relative group h-24 flex items-center">
+                    <button class="flex items-center gap-1 text-white font-display text-lg uppercase tracking-widest hover:text-yellow-pop transition focus:outline-none">
+                        Tienda
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 transform group-hover:rotate-180 transition duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M19 9l-7 7-7-7" /></svg>
+                    </button>
+                    <!-- Menú Desplegable -->
+                    <div class="absolute top-full -left-4 w-56 bg-white border-2 border-navy shadow-sharp hidden group-hover:block z-50">
+                        <div class="py-2">
+                            <a href="#" onclick="showShop('todo')" class="dropdown-item">Todo</a>
+                            <div class="h-px bg-gray-100 mx-4 my-1"></div>
+                            <a href="#" onclick="showShop('maderos')" class="dropdown-item">Maderos</a>
+                            <a href="#" onclick="showShop('trucks')" class="dropdown-item">Trucks</a>
+                            <a href="#" onclick="showShop('ruedas')" class="dropdown-item">Ruedas</a>
+                            <a href="#" onclick="showShop('hardware')" class="dropdown-item">Hardware</a>
+                            <a href="#" onclick="showShop('rodamientos')" class="dropdown-item">Rodamientos</a>
+                            <div class="h-px bg-gray-100 mx-4 my-1"></div>
+                            <a href="#" onclick="showShop('fingerskates')" class="dropdown-item">Fingerskates</a>
+                            <a href="#" onclick="showShop('merch')" class="dropdown-item">Merchandising</a>
+                        </div>
+                    </div>
+                </div>
+
+                <a href="#" onclick="changeSection('clases')" class="bg-yellow-pop text-navy px-6 py-2 font-display text-lg border-2 border-white hover:bg-white hover:text-navy transition shadow-[4px_4px_0_#ffffff] hover:shadow-none transform active:translate-y-1">
+                    Escuela
+                </a>
+            </div>
+
+            <!-- Mobile & Cart -->
+            <div class="flex items-center gap-6">
+                <button id="cart-button" class="relative p-2 hover:bg-white/10 rounded-lg transition border-2 border-transparent hover:border-white group">
+                    <!-- ICONO CARRITO (CARRITO DE SUPERMERCADO) -->
+                    <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-white group-hover:text-yellow-pop">
+                        <circle cx="9" cy="21" r="1"></circle>
+                        <circle cx="20" cy="21" r="1"></circle>
+                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"></path>
+                    </svg>
+                    <span id="cart-count" class="absolute -top-2 -right-2 bg-yellow-pop text-navy text-xs font-bold w-6 h-6 flex items-center justify-center rounded-full border-2 border-navy hidden">0</span>
+                </button>
+                
+                <button id="mobile-menu-btn" class="lg:hidden text-white hover:text-yellow-pop">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+                </button>
+            </div>
+        </nav>
+        
+        <!-- Mobile Menu Overlay -->
+        <div id="mobile-menu" class="fixed inset-0 bg-navy z-30 transform -translate-x-full transition-transform duration-300 lg:hidden flex flex-col pt-28 px-8 border-r-4 border-yellow-pop text-white overflow-y-auto">
+            <!-- Sección Tienda (Acordeón) -->
+            <div class="mb-6 border-b border-white/20 pb-4">
+                <button onclick="toggleMobileShop()" class="flex justify-between items-center w-full font-display text-2xl text-yellow-pop mb-2 focus:outline-none">
+                    TIENDA
+                    <svg id="mobile-shop-arrow" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 transform transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
+                </button>
+                
+                <div id="mobile-shop-list" class="hidden pl-4 mt-2 space-y-3 border-l-2 border-white/20 transition-all">
+                    <a href="#" onclick="showShop('todo')" class="mobile-link block text-lg text-white hover:text-yellow-pop">Todo</a>
+                    <a href="#" onclick="showShop('maderos')" class="mobile-link block text-lg text-white hover:text-yellow-pop">Maderos</a>
+                    <a href="#" onclick="showShop('trucks')" class="mobile-link block text-lg text-white hover:text-yellow-pop">Trucks</a>
+                    <a href="#" onclick="showShop('ruedas')" class="mobile-link block text-lg text-white hover:text-yellow-pop">Ruedas</a>
+                    <a href="#" onclick="showShop('hardware')" class="mobile-link block text-lg text-white hover:text-yellow-pop">Hardware</a>
+                    <a href="#" onclick="showShop('rodamientos')" class="mobile-link block text-lg text-white hover:text-yellow-pop">Rodamientos</a>
+                    <a href="#" onclick="showShop('fingerskates')" class="mobile-link block text-lg text-white hover:text-yellow-pop">Fingerskates</a>
+                    <a href="#" onclick="showShop('merch')" class="mobile-link block text-lg text-white hover:text-yellow-pop">Merchandising</a>
+                </div>
+            </div>
+            
+            <!-- Sección Educación -->
+            <div class="mb-6">
+                <h3 class="font-display text-2xl text-yellow-pop mb-4 border-b border-white/20 pb-2">EDUCACIÓN</h3>
+                <a href="#" onclick="changeSection('clases')" class="font-display text-3xl mb-6 text-white hover:text-yellow-pop pl-4 block">Escuela Skate</a>
+            </div>
+            
+            <button id="close-mobile-menu" class="absolute top-6 right-6 text-white p-2 border-2 border-white hover:bg-white hover:text-navy">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </button>
+        </div>
+    </header>
+
+    <main class="flex-grow relative z-10">
+        
+        <!-- Hero Section con Partículas -->
+        <section id="section-home" class="view-section relative min-h-[85vh] flex items-center justify-center bg-transparent py-12 lg:py-0 overflow-hidden">
+            <div class="absolute -right-20 top-20 w-[600px] h-[600px] bg-yellow-pop rounded-full opacity-10 blur-3xl pointer-events-none"></div>
+
+            <div class="container mx-auto px-4 relative z-10 grid lg:grid-cols-2 gap-12 items-center">
+                <div class="text-left order-1">
+                    <div class="inline-block bg-yellow-pop border-2 border-navy px-4 py-2 text-sm font-black font-display uppercase mb-8 shadow-[4px_4px_0px_0px_#0c4a6e] transform -rotate-2">
+                        ★ La Escuela #1 de la Ciudad
+                    </div>
+                    <h1 class="font-display text-7xl md:text-8xl lg:text-9xl text-navy leading-[0.85] mb-8 tracking-tight">
+                        CREAMOS <br> <span class="text-transparent bg-clip-text bg-gradient-to-r from-royal to-cyan-400 filter drop-shadow-sm">CULTURA</span> <br> SOBRE RUEDAS
+                    </h1>
+                    <p class="font-body text-lg md:text-xl text-slate-700 max-w-lg mb-10 border-l-[6px] border-yellow-pop pl-6 leading-relaxed py-2">
+                        Formamos personas a través del deporte. <br> <strong class="text-navy font-black">Disciplina, respeto y diversión segura.</strong>
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-6">
+                        <button onclick="changeSection('clases')" class="btn-solid px-10 py-5 font-display text-2xl uppercase tracking-wide">Ver Clases</button>
+                        <button onclick="showShop('todo')" class="btn-outline px-10 py-5 font-display text-2xl uppercase tracking-wide">Tienda</button>
+                    </div>
+                </div>
+                <div class="order-2 relative flex justify-center">
+                    <div class="relative w-full max-w-md transform rotate-2 hover:rotate-0 transition duration-500 ease-out">
+                        <div class="tape-effect"></div>
+                        <div class="tape-effect" style="top: auto; bottom: -15px; left: auto; right: -35px; transform: rotate(-10deg);"></div>
+                        <div class="photo-frame bg-white p-3 pb-12 relative z-10">
+                            <div class="aspect-[4/5] overflow-hidden border border-gray-200">
+                                <img src="https://images.unsplash.com/photo-1564982752979-3f7bc974d29a?q=80&w=1000&auto=format&fit=crop" class="w-full h-full object-cover filter saturate-100 hover:scale-105 transition duration-700" alt="Skater saltando">
+                            </div>
+                            <div class="absolute bottom-3 right-6 font-handwriting text-navy font-bold text-sm transform -rotate-2 font-display uppercase tracking-widest opacity-60">Skatepark Local - 2024</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN TIENDA (Dinámica) -->
+        <div id="section-shop" class="view-section hidden container mx-auto px-4 py-20 relative">
+            <div class="flex flex-col md:flex-row justify-between items-center mb-12 border-b-4 border-yellow-pop pb-4">
+                <h2 id="shop-title" class="font-display text-6xl text-navy">TIENDA</h2>
+                <div class="mt-4 md:mt-0 relative w-full md:w-auto">
+                    <input type="text" id="search-input" placeholder="Buscar producto..." class="border-2 border-navy px-4 py-2 w-full md:w-64 font-body focus:outline-none focus:border-royal" onkeyup="filterProducts()">
+                    <button id="clear-search" onclick="clearSearch()" class="hidden absolute right-2 top-1/2 transform -translate-y-1/2 text-navy hover:text-red-500 font-bold">✕</button>
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 absolute right-3 top-3 text-navy" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>
+                </div>
+            </div>
+            
+            <div id="shop-container" class="space-y-16"></div>
+        </div>
+
+        <!-- SECCIÓN ESCUELA OPTIMIZADA (Con Fondo Distintivo) -->
+        <section id="section-clases" class="view-section hidden py-20 bg-concrete/60 backdrop-blur-sm border-t-2 border-b-2 border-navy/10">
+            <div class="container mx-auto px-4">
+                
+                <!-- Intro -->
+                <div class="text-center mb-20">
+                    <div class="inline-block bg-royal text-white text-xs font-bold px-3 py-1 rounded-full mb-4 tracking-widest uppercase">Rueda Libre Academy</div>
+                    <h2 class="font-display text-6xl md:text-7xl text-navy mb-6 relative inline-block">
+                        APRENDE A RODAR
+                        <svg class="absolute w-full h-3 bottom-0 left-0 text-yellow-pop z-[-1]" viewBox="0 0 200 9" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2.00025 7.00001C32.9183 3.12374 146.748 -2.87626 198.001 3.50001" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+                    </h2>
+                    <p class="max-w-2xl mx-auto text-lg text-slate-600 leading-relaxed">
+                        Desde tu primer empujón hasta perfeccionar ese kickflip. Nuestros instructores certificados te guiarán en cada paso con seguridad y diversión.
+                    </p>
+                    
+                    <!-- Beneficios Rápidos -->
+                    <div class="flex flex-wrap justify-center gap-6 mt-8">
+                        <div class="flex items-center gap-2 text-sm font-bold text-navy"><span class="w-2 h-2 bg-green-500 rounded-full"></span> Acompañamiento Constante</div>
+                        <div class="flex items-center gap-2 text-sm font-bold text-navy"><span class="w-2 h-2 bg-green-500 rounded-full"></span> Grupos Pequeños</div>
+                        <div class="flex items-center gap-2 text-sm font-bold text-navy"><span class="w-2 h-2 bg-green-500 rounded-full"></span> Instructores Certificados</div>
+                    </div>
+                </div>
+
+                <!-- Grid de Niveles -->
+                <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto mb-24">
+                    
+                    <!-- Card Nivel 1 -->
+                    <div class="bg-white border-2 border-navy p-8 hover:-translate-y-2 transition duration-300 shadow-sharp flex flex-col relative overflow-hidden group">
+                        <div class="absolute top-0 right-0 bg-concrete p-2 rounded-bl-xl border-b-2 border-l-2 border-navy">
+                            <span class="text-2xl">🌱</span>
+                        </div>
+                        <h3 class="font-display text-3xl text-navy mb-2">SEMILLERO</h3>
+                        <p class="text-royal font-bold text-xs tracking-widest uppercase mb-6">4-8 Años • Iniciación Lúdica</p>
+                        <ul class="space-y-3 text-sm text-slate-600 mb-8 flex-grow">
+                            <li class="flex gap-3"><svg class="w-5 h-5 text-green-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> Desarrollo motriz y equilibrio</li>
+                            <li class="flex gap-3"><svg class="w-5 h-5 text-green-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> Juegos y confianza en la tabla</li>
+                            <li class="flex gap-3"><svg class="w-5 h-5 text-green-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> Seguridad básica y caídas</li>
+                        </ul>
+                        <div class="pt-6 border-t border-gray-100 text-center">
+                            <span class="block text-xs text-gray-400 font-bold uppercase mb-1">Mensualidad (4 Clases)</span>
+                            <div class="text-4xl font-display text-navy mb-4">$120.000</div>
+                            <button class="w-full btn-outline py-3 font-display text-lg uppercase" onclick="checkoutWhatsApp()">Inscribir</button>
+                        </div>
+                    </div>
+
+                    <!-- Card Nivel 2 (Destacado) -->
+                    <div class="bg-navy text-white border-2 border-navy p-8 transform md:scale-105 shadow-2xl relative flex flex-col transition-all duration-300 hover:-translate-y-2 group">
+                        <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-yellow-pop via-royal to-yellow-pop"></div>
+                        <div class="absolute -top-4 left-1/2 transform -translate-x-1/2 bg-yellow-pop text-navy font-bold px-4 py-1 border-2 border-navy text-xs uppercase shadow-sm z-10">Más Popular</div>
+                        
+                        <div class="flex justify-between items-center mt-4 mb-2">
+                            <h3 class="font-display text-4xl text-yellow-pop tracking-wide">FUNDAMENTOS</h3>
+                            <span class="text-3xl animate-pulse">⚡</span>
+                        </div>
+                        <p class="text-white/80 font-bold text-xs tracking-widest uppercase mb-6 border-b border-white/10 pb-4">Principiantes • Todas las edades</p>
+                        
+                        <ul class="space-y-4 text-sm text-gray-300 mb-8 flex-grow">
+                            <li class="flex gap-3 items-start"><svg class="w-5 h-5 text-yellow-pop flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> <span class="text-white">Domina el impulso y frenado</span></li>
+                            <li class="flex gap-3 items-start"><svg class="w-5 h-5 text-yellow-pop flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> <span class="text-white">Giros (Carving & Kickturns)</span></li>
+                            <li class="flex gap-3 items-start"><svg class="w-5 h-5 text-yellow-pop flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> <span class="text-white">Tu primer Ollie</span></li>
+                        </ul>
+                        
+                        <div class="pt-6 border-t border-white/10">
+                            <div class="flex justify-between items-end mb-6 gap-4">
+                                <div class="text-left">
+                                    <span class="block text-[10px] text-gray-400 uppercase tracking-wider mb-1">Clase Suelta</span>
+                                    <span class="text-xl font-display text-white">$35.000</span>
+                                </div>
+                                <div class="text-right">
+                                    <span class="block text-[10px] text-yellow-pop font-bold uppercase tracking-wider mb-1">Mensualidad (4)</span>
+                                    <span class="text-3xl font-display text-yellow-pop">$130.000</span>
+                                </div>
+                            </div>
+                            <!-- Botón sólido para destacar la acción principal -->
+                            <button class="w-full bg-yellow-pop text-navy font-display text-lg py-4 uppercase hover:bg-white transition border-2 border-navy shadow-[4px_4px_0_#0c4a6e] hover:shadow-none group-hover:translate-y-1" onclick="checkoutWhatsApp()">Reservar Cupo</button>
+                        </div>
+                    </div>
+
+                    <!-- Card Nivel 3 -->
+                    <div class="bg-white border-2 border-navy p-8 hover:-translate-y-2 transition duration-300 shadow-sharp flex flex-col relative overflow-hidden">
+                         <div class="absolute top-0 right-0 bg-concrete p-2 rounded-bl-xl border-b-2 border-l-2 border-navy">
+                            <span class="text-2xl">🔥</span>
+                        </div>
+                        <h3 class="font-display text-3xl text-navy mb-2">TECNIFICACIÓN</h3>
+                        <p class="text-royal font-bold text-xs tracking-widest uppercase mb-6">Avanzado • Perfeccionamiento</p>
+                        <ul class="space-y-3 text-sm text-slate-600 mb-8 flex-grow">
+                            <li class="flex gap-3"><svg class="w-5 h-5 text-green-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> Flip Tricks & Grinds</li>
+                            <li class="flex gap-3"><svg class="w-5 h-5 text-green-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> Uso avanzado de Bowl/Rampa</li>
+                            <li class="flex gap-3"><svg class="w-5 h-5 text-green-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> Video-análisis de técnica</li>
+                        </ul>
+                        <div class="pt-6 border-t border-gray-100 text-center">
+                            <span class="block text-xs text-gray-400 font-bold uppercase mb-1">Mensualidad (4 Clases)</span>
+                            <div class="text-4xl font-display text-navy mb-4">$150.000</div>
+                            <button class="w-full btn-outline py-3 font-display text-lg uppercase" onclick="checkoutWhatsApp()">Agendar</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ Accordion -->
+                <div class="max-w-3xl mx-auto">
+                    <h3 class="font-display text-4xl text-navy mb-8 text-center">PREGUNTAS FRECUENTES</h3>
+                    <div class="space-y-4">
+                        <details class="bg-white border-2 border-navy p-4 group cursor-pointer shadow-sm">
+                            <summary class="font-bold text-navy flex justify-between items-center">
+                                ¿Necesito tener mi propia tabla?
+                                <svg class="w-6 h-6 text-royal transform group-open:rotate-180 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                            </summary>
+                            <p class="text-slate-600 mt-4 text-sm leading-relaxed">No es obligatorio para iniciar. Ofrecemos servicio de <strong>alquiler de patinetas y protecciones</strong> para tus clases. Así puedes probar antes de invertir en tu propio equipo.</p>
+                        </details>
+                        <details class="bg-white border-2 border-navy p-4 group cursor-pointer shadow-sm">
+                            <summary class="font-bold text-navy flex justify-between items-center">
+                                ¿Es peligroso?
+                                <svg class="w-6 h-6 text-royal transform group-open:rotate-180 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                            </summary>
+                            <p class="text-slate-600 mt-4 text-sm leading-relaxed">Como todo deporte, tiene riesgos. Pero nuestra prioridad #1 es la seguridad. Enseñamos a caer correctamente y el uso de casco/protecciones es obligatorio en nuestras clases.</p>
+                        </details>
+                        <details class="bg-white border-2 border-navy p-4 group cursor-pointer shadow-sm">
+                            <summary class="font-bold text-navy flex justify-between items-center">
+                                ¿Dónde son las clases?
+                                <svg class="w-6 h-6 text-royal transform group-open:rotate-180 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                            </summary>
+                            <p class="text-slate-600 mt-4 text-sm leading-relaxed">Nuestras clases principales son en el <strong>Skatepark de Donmatías</strong>. Un espacio perfecto y seguro para aprender y progresar en comunidad.</p>
+                        </details>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN COMUNIDAD (SEPARADOR Y NEWSLETTER) -->
+        <!-- Separador Marquee (CORREGIDO PARA FLUJO CONTINUO INFINITO) -->
+        <div class="relative bg-yellow-pop border-y-4 border-navy overflow-hidden py-3 z-30">
+            <!-- Uso de dos divs idénticos para animación seamless -->
+            <div class="flex whitespace-nowrap overflow-hidden">
+                <div class="marquee-content font-display text-2xl text-navy font-black tracking-wider animate-marquee py-2 flex-shrink-0">
+                    <span class="mx-4">RUEDA LIBRE • SKATEBOARDING • CULTURA • COMUNIDAD • DONMATÍAS •</span>
+                    <span class="mx-4">RUEDA LIBRE • SKATEBOARDING • CULTURA • COMUNIDAD • DONMATÍAS •</span>
+                    <span class="mx-4">RUEDA LIBRE • SKATEBOARDING • CULTURA • COMUNIDAD • DONMATÍAS •</span>
+                    <span class="mx-4">RUEDA LIBRE • SKATEBOARDING • CULTURA • COMUNIDAD • DONMATÍAS •</span>
+                </div>
+                <div class="font-display text-2xl text-navy font-black tracking-wider animate-marquee py-2 flex-shrink-0">
+                    <span class="mx-4">RUEDA LIBRE • SKATEBOARDING • CULTURA • COMUNIDAD • DONMATÍAS •</span>
+                    <span class="mx-4">RUEDA LIBRE • SKATEBOARDING • CULTURA • COMUNIDAD • DONMATÍAS •</span>
+                    <span class="mx-4">RUEDA LIBRE • SKATEBOARDING • CULTURA • COMUNIDAD • DONMATÍAS •</span>
+                    <span class="mx-4">RUEDA LIBRE • SKATEBOARDING • CULTURA • COMUNIDAD • DONMATÍAS •</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Newsletter -->
+        <!-- REFINADO: Estilo 'Sticker' Urbano con borde sólido y sombra -->
+        <section class="py-24 bg-navy text-white relative overflow-hidden">
+            <div class="absolute top-0 right-0 w-96 h-96 bg-yellow-pop opacity-10 rounded-full blur-3xl transform translate-x-1/2 -translate-y-1/2"></div>
+            
+            <div class="container mx-auto px-4 relative z-10 text-center">
+                <h2 class="font-display text-5xl md:text-7xl mb-6 tracking-tight text-yellow-pop drop-shadow-md">ÚNETE A LA FAMILIA</h2>
+                <p class="text-gray-300 max-w-xl mx-auto mb-12 text-lg leading-relaxed font-medium">
+                    Recibe información sobre eventos locales, competencias, tips de trucos y ofertas exclusivas. <br><span class="text-white font-bold">¡Nada de spam, solo skate!</span>
+                </p>
+                
+                <!-- Formulario Sticker Style -->
+                <div class="max-w-lg mx-auto bg-white border-4 border-navy p-2 transform -skew-x-2 shadow-sharp-yellow relative group hover:shadow-sharp hover:-translate-y-1 transition-all duration-300">
+                    <div class="flex items-center bg-concrete border-2 border-navy h-14">
+                        <div class="pl-4 text-navy">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
+                        </div>
+                        <input id="newsletter-email" type="email" placeholder="Tu correo electrónico" class="w-full bg-transparent border-none text-navy placeholder-gray-500 px-4 py-2 focus:outline-none font-body text-lg font-bold">
+                        <button onclick="subscribeNewsletter()" class="bg-navy text-white font-display text-lg px-6 h-full uppercase hover:bg-royal transition-colors flex items-center justify-center border-l-2 border-navy active:bg-black">
+                            Suscribirse
+                        </button>
+                    </div>
+                </div>
+                
+                <p class="text-xs text-gray-500 mt-8 opacity-60">Al suscribirte aceptas nuestra política de privacidad y el uso de tus datos.</p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- PRODUCT DETAIL MODAL -->
+    <div id="product-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center px-4" tabindex="-1">
+        <div class="absolute inset-0 bg-navy/90 backdrop-blur-sm transition-opacity opacity-0" id="modal-backdrop" onclick="closeProductModal()"></div>
+        <div class="relative bg-white w-full max-w-5xl shadow-2xl overflow-hidden transform scale-95 opacity-0 transition-all duration-300" id="modal-content">
+            <button onclick="closeProductModal()" class="absolute top-4 right-4 z-20 bg-white rounded-full p-2 hover:bg-gray-100 transition shadow-md focus:outline-none">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-navy" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+            </button>
+            <div class="flex flex-col md:flex-row h-full max-h-[90vh] overflow-y-auto md:overflow-hidden">
+                <div class="w-full md:w-1/2 bg-concrete p-8 md:p-12 flex items-center justify-center relative">
+                    <div class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iMiIgY3k9IjIiIHI9IjEiIGZpbGw9IiMwYzRhNmUiIGZpbGwtb3BhY2l0eT0iMC4wNSIvPjwvc3ZnPg==')] opacity-50"></div>
+                    <img id="modal-img" src="" class="max-h-[300px] md:max-h-[450px] w-auto object-contain drop-shadow-2xl transform hover:scale-105 transition duration-500 z-10" alt="Producto">
+                </div>
+                <div class="w-full md:w-1/2 p-8 md:p-12 flex flex-col justify-center bg-white">
+                    <div class="mb-auto">
+                        <span id="modal-brand" class="text-royal font-bold tracking-[0.2em] uppercase text-xs mb-3 block">Brand</span>
+                        <h2 id="modal-title" class="font-display text-4xl md:text-5xl text-navy mb-6 leading-none">Product Name</h2>
+                        <div class="space-y-4 text-slate-600 mb-8 border-l-4 border-yellow-pop pl-6">
+                            <p id="modal-desc" class="text-lg leading-relaxed">Description goes here.</p>
+                            <ul class="text-sm space-y-1 text-slate-500"><li>• Material Premium</li><li>• Garantía Rueda Libre</li><li>• Envío Inmediato</li></ul>
+                        </div>
+                    </div>
+                    <div class="mt-auto pt-6 border-t border-gray-100">
+                        <div class="flex flex-col sm:flex-row items-end justify-between gap-6 mb-8">
+                            <div>
+                                <label class="block text-xs font-bold text-gray-400 uppercase mb-2">Cantidad</label>
+                                <div class="flex items-center border-2 border-navy inline-flex">
+                                    <button onclick="updateModalQty(-1)" class="w-12 h-12 hover:bg-concrete font-bold text-xl flex items-center justify-center transition">-</button>
+                                    <span id="modal-qty" class="w-12 h-12 flex items-center justify-center font-display text-2xl border-l border-r border-gray-100">1</span>
+                                    <button onclick="updateModalQty(1)" class="w-12 h-12 hover:bg-concrete font-bold text-xl flex items-center justify-center transition">+</button>
+                                </div>
+                            </div>
+                            <div class="text-right"><span class="block text-xs font-bold text-gray-400 uppercase mb-1">Precio Unidad</span><span id="modal-price" class="font-display text-4xl text-navy">$0</span></div>
+                        </div>
+                        <button onclick="addToCartFromModal()" class="w-full btn-solid py-5 font-display text-xl uppercase hover:bg-yellow-pop hover:border-yellow-pop hover:text-navy transition shadow-lg flex items-center justify-center gap-3 group">
+                            <span>Añadir al Pedido</span>
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 transform group-hover:translate-x-1 transition" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <!-- REFINADO: Con textura bg-texture y mejor jerarquía -->
+    <footer class="bg-navy text-white pt-20 pb-10 border-t-4 border-yellow-pop relative z-20 bg-texture">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-4 gap-8 mb-16">
+                <!-- Columna 1: Marca -->
+                <div class="col-span-1">
+                    <a href="#" class="flex items-center gap-2 mb-6 group">
+                        <div class="bg-navy border-2 border-white w-10 h-10 flex items-center justify-center text-white rounded-sm group-hover:bg-yellow-pop group-hover:text-navy transition transform group-hover:rotate-3">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M22,9c0-1.1-0.9-2-2-2H4C2.9,7,2,7.9,2,9v1c0,1.1,0.9,2,2,2h0.1c0.2-1.1,1.2-2,2.4-2s2.2,0.9,2.4,2h6.2c0.2-1.1,1.2-2,2.4-2s2.2,0.9,2.4,2H20c1.1,0,2-0.9,2-2V9z"/><circle cx="6.5" cy="14" r="2" /><circle cx="17.5" cy="14" r="2" /></svg>
+                        </div>
+                        <span class="font-display text-3xl tracking-tight uppercase text-white group-hover:text-yellow-pop transition-colors">Rueda Libre</span>
+                    </a>
+                    <p class="text-gray-300 text-sm leading-relaxed mb-6 border-l-2 border-yellow-pop pl-4 py-1">
+                        Más que una tienda, somos el corazón de la escena skate local. Equipamiento profesional y formación para todas las edades desde 2024.
+                    </p>
+                </div>
+                
+                <!-- Columna 2: Navegación -->
+                <div>
+                    <h4 class="font-display text-xl mb-6 text-yellow-pop tracking-wider border-b border-white/10 pb-2 inline-block">Explorar</h4>
+                    <ul class="space-y-3 text-sm text-gray-300">
+                        <li><a href="#" onclick="showShop('todo')" class="hover:text-white hover:translate-x-2 transition-transform inline-block">Tienda Online</a></li>
+                        <li><a href="#" onclick="changeSection('clases')" class="hover:text-white hover:translate-x-2 transition-transform inline-block">Escuela de Skate</a></li>
+                        <li><a href="#" class="hover:text-white hover:translate-x-2 transition-transform inline-block">Sobre Nosotros</a></li>
+                        <li><a href="#" class="hover:text-white hover:translate-x-2 transition-transform inline-block">Blog & Eventos</a></li>
+                    </ul>
+                </div>
+
+                <!-- Columna 3: Pagos -->
+                <div>
+                    <h4 class="font-display text-xl mb-6 text-yellow-pop tracking-wider border-b border-white/10 pb-2 inline-block">Medios de Pago</h4>
+                    <ul class="space-y-3 text-sm text-gray-300 mb-4">
+                        <li class="flex items-center gap-2 hover:text-white transition"><svg class="w-4 h-4 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> Transferencia Bancolombia</li>
+                        <li class="flex items-center gap-2 hover:text-white transition"><svg class="w-4 h-4 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> Nequi / Daviplata</li>
+                        <li class="flex items-center gap-2 hover:text-white transition"><svg class="w-4 h-4 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> Contraentrega (Medellín)</li>
+                    </ul>
+                </div>
+
+                <!-- Columna 4: Contacto -->
+                <div>
+                    <h4 class="font-display text-xl mb-6 text-yellow-pop tracking-wider border-b border-white/10 pb-2 inline-block">Contacto</h4>
+                    <ul class="space-y-4 text-sm text-gray-300">
+                        <li class="flex items-start gap-3 group">
+                            <span class="text-yellow-pop mt-1 group-hover:scale-110 transition-transform">📍</span>
+                            <span class="group-hover:text-white transition-colors">Skatepark Municipal<br>Calle 10 # 45-67<br>Donmatías, Colombia</span>
+                        </li>
+                        <li class="flex items-center gap-3 group">
+                            <span class="text-yellow-pop group-hover:scale-110 transition-transform">📞</span>
+                            <span class="group-hover:text-white transition-colors">+57 300 123 4567</span>
+                        </li>
+                    </ul>
+                    <div class="flex gap-4 mt-6">
+                        <a href="#" class="w-10 h-10 border-2 border-white/20 flex items-center justify-center rounded hover:bg-yellow-pop hover:text-navy hover:border-yellow-pop transition duration-300 transform hover:-translate-y-1"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg></a>
+                        <a href="#" class="w-10 h-10 border-2 border-white/20 flex items-center justify-center rounded hover:bg-yellow-pop hover:text-navy hover:border-yellow-pop transition duration-300 transform hover:-translate-y-1"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon></svg></a>
+                        <!-- ICONO WHATSAPP OFICIAL (Footer) -->
+                        <a href="#" onclick="checkoutWhatsApp(); return false;" class="w-10 h-10 border-2 border-white/20 flex items-center justify-center rounded hover:bg-whatsapp hover:text-white hover:border-whatsapp transition duration-300 transform hover:-translate-y-1 shadow-lg hover:shadow-none">
+                             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.04 14.69 2 12.04 2ZM12.05 20.16C10.58 20.16 9.14 19.77 7.88 19.02L7.58 18.84L4.46 19.66L5.29 16.62L5.09 16.3C4.26 14.98 3.82 13.46 3.82 11.91C3.82 7.37 7.52 3.67 12.05 3.67C14.25 3.67 16.31 4.53 17.87 6.09C19.43 7.65 20.29 9.72 20.29 11.92C20.29 16.46 16.59 20.16 12.05 20.16ZM16.58 14.7C16.39 14.6 15.4 14.11 15.21 14.04C15.02 13.97 14.88 13.94 14.74 14.15C14.6 14.36 14.2 14.83 14.08 14.97C13.96 15.11 13.84 15.13 13.65 15.03C13.46 14.93 12.85 14.73 12.13 14.09C11.56 13.58 11.17 12.95 11.08 12.79C10.99 12.63 11.07 12.55 11.17 12.46C11.25 12.38 11.35 12.25 11.45 12.13C11.55 12.01 11.58 11.92 11.65 11.78C11.72 11.64 11.68 11.52 11.63 11.42C11.58 11.31 11.16 10.28 10.99 9.87C10.82 9.46 10.65 9.51 10.52 9.51C10.4 9.51 10.26 9.51 10.12 9.51C9.98 9.51 9.75 9.56 9.55 9.78C9.35 10 8.78 10.53 8.78 11.61C8.78 12.69 9.56 13.73 9.67 13.88C9.78 14.03 11.23 16.27 13.45 17.23C13.98 17.46 14.39 17.6 14.72 17.7C15.31 17.89 15.85 17.87 16.28 17.81C16.76 17.74 17.75 17.21 17.96 16.62C18.17 16.03 18.17 15.52 18.1 15.42C18.04 15.31 17.89 15.26 17.7 15.16L16.58 14.7Z"/></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-gray-500 uppercase tracking-widest">
+                <p>&copy; 2025 Rueda Libre Skateboarding. Todos los derechos reservados.</p>
+                <div class="flex gap-6">
+                    <a href="#" class="hover:text-white transition">Privacidad</a>
+                    <a href="#" class="hover:text-white transition">Términos</a>
+                    <a href="#" class="hover:text-white transition">Cookies</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Sidebar -->
+    <div id="cart-overlay" class="fixed inset-0 bg-navy/80 z-[60] hidden opacity-0 transition-opacity duration-300 backdrop-blur-sm"></div>
+    <div id="cart-sidebar" class="fixed top-0 right-0 h-full w-full max-w-md bg-white text-navy z-[70] transform translate-x-full transition-transform duration-300 p-0 flex flex-col border-l-4 border-navy">
+        <div class="p-6 bg-navy text-white flex justify-between items-center"><h2 class="font-display text-2xl uppercase">Tu Carrito</h2><button onclick="toggleCart(false)" class="hover:text-yellow-pop">✕</button></div>
+        <div id="cart-items" class="flex-grow overflow-y-auto p-6 space-y-4 bg-concrete"></div>
+        <div class="p-6 border-t-2 border-navy bg-white shadow-lg">
+            <div class="flex justify-between font-display text-2xl mb-4 text-navy"><span>TOTAL:</span><span id="cart-total">$ 0</span></div>
+            <!-- BOTÓN CHECKOUT CON ICONO CORRECTO Y COLOR WHATSAPP -->
+            <button onclick="checkoutWhatsApp()" class="w-full btn-solid py-4 font-display text-xl uppercase flex items-center justify-center gap-3 hover:bg-whatsapp hover:border-whatsapp transition-colors">
+                <!-- Icono Checkout WhatsApp OFICIAL -->
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+                </svg>
+                Finalizar en WhatsApp
+            </button>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        // ... (resto del código de catálogo permanece igual) ...
+
+        // Helper to create product card HTML (Reused in renderCategory and search)
+        function createProductCard(p, catKey) {
+            return `
+                <div class="group bg-white border border-gray-200 hover:border-navy transition duration-200 flex flex-col hover:shadow-sharp rounded-sm overflow-hidden transform hover:-translate-y-1 cursor-pointer" onclick="openProductModal(${p.id}, '${catKey}')">
+                    <div class="aspect-square overflow-hidden bg-gray-50 relative border-b border-gray-100">
+                        <img src="${p.image}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" loading="lazy">
+                        <div class="absolute top-2 left-2 bg-navy text-white text-xs font-bold px-2 py-1 uppercase tracking-widest shadow-sm">${p.brand}</div>
+                        <div class="absolute inset-0 bg-navy/0 group-hover:bg-navy/10 transition-colors flex items-center justify-center opacity-0 group-hover:opacity-100">
+                            <span class="bg-white text-navy px-4 py-2 font-display uppercase text-sm shadow-lg transform translate-y-4 group-hover:translate-y-0 transition">Ver Detalles</span>
+                        </div>
+                    </div>
+                    <div class="p-4 flex-grow flex flex-col">
+                        <h3 class="font-display text-lg text-navy mb-1 uppercase tracking-wide">${p.name}</h3>
+                        <div class="mt-auto pt-3 border-t border-gray-100 flex justify-between items-center">
+                            <span class="text-xl font-bold text-navy">${formatter.format(p.price)}</span>
+                            <!-- CAMBIO AQUI: TEXTO DEL BOTÓN y hover GREEN -->
+                            <button onclick="event.stopPropagation(); addToCart(${p.id}, '${catKey}')" class="bg-white text-navy border border-navy px-3 py-1 text-xs font-bold uppercase hover:bg-green-600 hover:border-green-600 hover:text-white transition z-10">
+                                Comprar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+        
+        // ... (resto de funciones: showToast, filterProducts, catalog data, initApp, etc. permanecen igual) ...
+        // --- TOAST FUNCTIONALITY ---
+        function showToast(message) {
+            const existingToasts = document.querySelectorAll('.toast-notification');
+            existingToasts.forEach(t => t.remove());
+            const toast = document.createElement('div');
+            toast.className = 'toast-notification fixed bottom-5 right-5 bg-navy text-white px-6 py-4 rounded shadow-2xl flex items-center gap-3 z-[100] animate-toast-in border-l-4 border-yellow-pop';
+            toast.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-yellow-pop" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg><div><h4 class="font-bold text-sm uppercase tracking-wider">Agregado</h4><p class="text-xs text-gray-300">${message}</p></div>`;
+            document.body.appendChild(toast);
+            setTimeout(() => { toast.classList.remove('animate-toast-in'); toast.classList.add('animate-toast-out'); setTimeout(() => toast.remove(), 300); }, 3000);
+        }
+
+        // --- PARTICLE SYSTEM ---
+        const bgCanvas = document.getElementById('global-particles');
+        const bgCtx = bgCanvas.getContext('2d');
+        let particles = [];
+        function resize() { bgCanvas.width = window.innerWidth; bgCanvas.height = window.innerHeight; }
+        class Particle {
+            constructor() {
+                this.x = Math.random() * bgCanvas.width;
+                this.y = Math.random() * bgCanvas.height;
+                this.vx = (Math.random() - 0.5) * 0.5;
+                this.vy = (Math.random() - 0.5) * 0.5;
+                // AUMENTADO: Tamaño de partículas para mayor visibilidad
+                this.size = Math.random() * 4 + 2; 
+                this.color = Math.random() > 0.5 ? '#0c4a6e' : '#0ea5e9'; // Navy or Royal
+            }
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+                if (this.x < 0 || this.x > bgCanvas.width) this.vx *= -1;
+                if (this.y < 0 || this.y > bgCanvas.height) this.vy *= -1;
+            }
+            draw() {
+                bgCtx.fillStyle = this.color;
+                // AUMENTADO: Opacidad para que se noten en fondo blanco (de 0.1 a 0.6)
+                bgCtx.globalAlpha = 0.6; 
+                bgCtx.beginPath();
+                bgCtx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                bgCtx.fill();
+            }
+        }
+
+        function initParticles() {
+            resize();
+            for (let i = 0; i < 80; i++) particles.push(new Particle());
+            animateParticles();
+            window.addEventListener('resize', resize);
+        }
+
+        function animateParticles() {
+            bgCtx.clearRect(0, 0, bgCanvas.width, bgCanvas.height);
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            requestAnimationFrame(animateParticles);
+        }
+
+        // --- SEARCH FUNCTIONALITY ---
+        function filterProducts() {
+            const query = document.getElementById('search-input').value.toLowerCase();
+            const shopContainer = document.getElementById('shop-container');
+            const title = document.getElementById('shop-title');
+            if (!query) { showShop('todo'); return; }
+            title.textContent = "RESULTADOS DE BÚSQUEDA"; shopContainer.innerHTML = '';
+            let found = false; let resultsHtml = '<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">';
+            Object.keys(catalog).forEach(cat => { catalog[cat].forEach(p => { if(p.name.toLowerCase().includes(query)||p.brand.toLowerCase().includes(query)){ found=true; resultsHtml+=createProductCard(p,cat); } }); });
+            resultsHtml += '</div>';
+            if(!found) shopContainer.innerHTML = `<div class="text-center py-12 text-gray-400 text-lg">No encontramos productos que coincidan con "${query}" 🛹</div>`; else shopContainer.innerHTML = resultsHtml;
+        }
+
+        // --- DATA (Precios en COP) ---
+        const catalog = {
+            maderos: [{id:4,name:'Deck Logo Gold',price:180000,image:'https://placehold.co/400x500/0ea5e9/fff?text=GOLD+DECK',brand:'Baker',desc:'Maple Canadiense de 7 capas con cóncavo medio. Pop duradero y forma clásica popsicle. Ideal para street y park.' },
+                { id: 5, name: 'Pro Model "Street"', price: 210000, image: 'https://placehold.co/400x500/0c4a6e/fff?text=STREET+PRO', brand: 'Girl', desc: 'Edición especial firmada. Construcción resin-7 más ligera y resistente. Gráfico de alta calidad resistente al desgaste.' },
+                { id: 6, name: 'Pool Shape 9.0', price: 195000, image: 'https://placehold.co/400x500/fff/0c4a6e?text=POOL+SHAPE', brand: 'Creature', desc: 'Shape old school ancho para estabilidad en bowls y transiciones. Nose y tail cuadrados para estilo retro.' },
+                { id: 17, name: 'Art Series "Chaos"', price: 220000, image: 'https://placehold.co/400x500/facc15/0c4a6e?text=CHAOS+ART', brand: 'Toy Machine', desc: 'Arte exclusivo de colección. Madera premium seleccionada a mano. Perfecta para wall art o shredding intenso.' },
+            ],
+            trucks: [
+                { id: 20, name: 'Indy 139 Stage 11', price: 280000, image: 'https://placehold.co/400x400/ccc/333?text=INDY+139', brand: 'Independent', desc: 'El estándar de la industria. Giro preciso y geometría legendaria. Indestructibles para grinds sobre cualquier superficie.' },
+                { id: 21, name: 'Thunder Hollow Lights', price: 320000, image: 'https://placehold.co/400x400/333/fff?text=THUNDER', brand: 'Thunder', desc: 'Eje hueco y kingpin perforado para máxima ligereza sin sacrificar fuerza. Respuesta rápida en giros.' },
+                { id: 22, name: 'Venture Polished', price: 260000, image: 'https://placehold.co/400x400/999/000?text=VENTURE', brand: 'Venture', desc: 'Estabilidad superior y diseño clásico pulido. Excelentes para skaters técnicos de calle.' },
+            ],
+            ruedas: [
+                { id: 10, name: 'Street Tech 52mm', price: 160000, image: 'https://placehold.co/300x300/fff/0c4a6e?text=ST+52', brand: 'Spitfire', desc: 'Fórmula urethane anti-flatspot. Dureza 99a para velocidad en concreto liso y control en asfalto.' },
+                { id: 11, name: 'Park Formula 54mm', price: 155000, image: 'https://placehold.co/300x300/eee/0c4a6e?text=PF+54', brand: 'Bones', desc: 'Diseñadas específicamente para skateparks. Agarre en curvas cerradas y deslizamiento predecible.' },
+                { id: 12, name: 'Soft Cruisers 60mm', price: 140000, image: 'https://placehold.co/300x300/facc15/0c4a6e?text=SOFT+60', brand: 'OJ', desc: 'Ruedas blandas 78a para filmar o desplazarse por terreno rugoso. Silenciosas y suaves.' },
+            ],
+            hardware: [{id:13,name:'Griptape RL Logo',price:40000,image:'https://placehold.co/300x300/0c4a6e/fff?text=GRIP',brand:'Mob',desc:'Lija perforada anti-burbujas con el logo de Rueda Libre. Grano medio para agarre sin destrozar tus zapatillas.' },
+                { id: 14, name: 'Hardware 1" Allen', price: 20000, image: 'https://placehold.co/300x300/333/fff?text=BOLTS', brand: 'Indy', desc: 'Set de 8 tornillos y tuercas de alta resistencia. Cabeza Allen para evitar barridos.' },
+                { id: 15, name: 'T-Tool Multi', price: 50000, image: 'https://placehold.co/300x300/0ea5e9/fff?text=TOOL', brand: 'Unit', desc: 'La herramienta todo en uno. Ajusta ejes, ruedas y tornillos de base. Incluye llave Allen extraíble.' },
+            ],
+            rodamientos: [{id:7,name:'RL ABEC 7 Speed',price:60000,image:'https://placehold.co/300x300/0ea5e9/fff?text=ABEC+7',brand:'RL',desc:'Nuestros rodamientos de la casa. Rápidos, pre-lubricados y con escudos removibles para limpieza.' },
+                { id: 8, name: 'Ceramics Pro', price: 350000, image: 'https://placehold.co/300x300/facc15/0c4a6e?text=CERAMICS', brand: 'Bones', desc: 'Bolas de cerámica que pulen las pistas de acero al rodar. Más rápidos, ligeros y duraderos que el acero.' },
+                { id: 9, name: 'Bronson G3', price: 120000, image: 'https://placehold.co/300x300/333/fff?text=G3',brand:'Bronson',desc:'Tecnología "Deep Groove" para resistir impactos laterales. Lubricación de alta velocidad de fábrica.' },
+            ],
+            fingerskates: [{id:30,name:'Pro Finger Set',price:90000,image:'https://placehold.co/300x300/222/fff?text=FINGER',brand:'BlackRiver',desc:'Miniatura profesional de madera real con ejes metálicos y ruedas con rodamientos. Incluye herramienta.' },
+                { id: 31, name: 'Ramp Obstacle', price: 60000, image: 'https://placehold.co/300x300/8B4513/fff?text=RAMP',brand:'RL',desc:'Módulo de fingerboard hecho a mano en madera y concreto. Perfecto para practicar grinds en el escritorio.' },
+            ],
+            merch: [{id:40,name:'Camiseta Logo',price:80000,image:'https://placehold.co/400x500/0c4a6e/fff?text=TSHIRT',brand:'RL',desc:'100% Algodón pesado. Corte boxy fit moderno. Estampado en serigrafía de alta densidad.' },
+                { id: 41, name: 'Gorra 5 Panel', price: 75000, image: 'https://placehold.co/400x400/facc15/000?text=CAP',brand:'RL',desc:'Diseño urbano de 5 paneles con ajuste de correa. Visera plana y logo bordado frontal.' },
+            ]
+        };
+
+        const formatter = new Intl.NumberFormat('es-CO', { style: 'currency', currency: 'COP', minimumFractionDigits: 0 });
+        let cart = JSON.parse(localStorage.getItem('cart_rl_cop')) || [];
+        let currentModalProductId = null, currentModalCategory = null, modalQty = 1;
+
+        function initApp() { 
+            updateCartUI(); 
+            initParticles();
+            
+            // PANTALLA DE CARGA: Lógica segura
+            const loadingScreen = document.getElementById('loading-screen');
+            const quoteEl = document.getElementById('loading-quote');
+            
+            // Frases aleatorias
+            const quotes = [
+                "El estilo es eterno...",
+                "Cargando trucos...",
+                "Preparando la pista...",
+                "Ajustando ejes...",
+                "Rodando libre..."
+            ];
+            if(quoteEl) quoteEl.textContent = quotes[Math.floor(Math.random() * quotes.length)];
+
+            // Función para ocultar la pantalla de carga
+            const hideLoading = () => {
+                if (!loadingScreen) return;
+                loadingScreen.style.opacity = '0';
+                document.body.classList.remove('loading-active'); // Reactivar scroll
+                setTimeout(() => {
+                    loadingScreen.style.display = 'none';
+                    // Mostrar promo card después de cargar
+                    setTimeout(() => {
+                        const promo = document.getElementById('promo-card');
+                        if(promo) promo.style.transform = 'translateY(0)';
+                    }, 1500);
+                }, 700); // Esperar a que termine la transición de opacidad
+            };
+
+            // Opción 1: Carga rápida (window load)
+            // Opción 2: Timeout de seguridad de 2.5s máximo
+            setTimeout(hideLoading, 2500); 
+        }
+
+        function showShop(filter) {
+            document.querySelectorAll('.view-section').forEach(s => s.classList.add('hidden'));
+            const shopSection = document.getElementById('section-shop');
+            const shopContainer = document.getElementById('shop-container');
+            const title = document.getElementById('shop-title');
+            
+            shopSection.classList.remove('hidden');
+            shopContainer.innerHTML = ''; 
+            window.scrollTo({top:0, behavior:'smooth'});
+            document.getElementById('mobile-menu').classList.add('-translate-x-full');
+
+            if (filter === 'todo') {
+                title.textContent = "TODO EL CATÁLOGO";
+                Object.keys(catalog).forEach(cat => renderCategory(cat, shopContainer, true));
+            } else if (catalog[filter]) {
+                title.textContent = filter.toUpperCase();
+                renderCategory(filter, document.getElementById('shop-container'), false);
+            }
+        }
+
+        function renderCategory(catKey, container, showHeader) {
+            const wrapper = document.createElement('div');
+            wrapper.innerHTML = `${showHeader ? `<div class="mb-8 border-b border-gray-200 pb-2"><h3 class="text-3xl font-display text-navy uppercase">${catKey}</h3></div>` : ''}<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">${catalog[catKey].map(p => createProductCard(p, catKey)).join('')}</div>`;
+            container.appendChild(wrapper);
+        }
+
+        function openProductModal(id, cat) {
+            const p = catalog[cat].find(i => i.id === id); if(!p) return;
+            currentModalProductId = id; currentModalCategory = cat; modalQty = 1;
+            document.getElementById('modal-img').src = p.image; document.getElementById('modal-brand').textContent = p.brand; document.getElementById('modal-title').textContent = p.name; document.getElementById('modal-desc').textContent = p.desc; document.getElementById('modal-price').textContent = formatter.format(p.price); document.getElementById('modal-qty').textContent = modalQty;
+            const m = document.getElementById('product-modal'); m.classList.remove('hidden');
+            setTimeout(() => { document.getElementById('modal-backdrop').classList.remove('opacity-0'); document.getElementById('modal-content').classList.remove('opacity-0', 'scale-95'); document.getElementById('modal-content').classList.add('scale-100'); }, 10);
+        }
+
+        function closeProductModal() {
+            document.getElementById('modal-backdrop').classList.add('opacity-0'); document.getElementById('modal-content').classList.remove('scale-100'); document.getElementById('modal-content').classList.add('opacity-0', 'scale-95');
+            setTimeout(() => document.getElementById('product-modal').classList.add('hidden'), 300);
+        }
+
+        function updateModalQty(change) {
+            const newQty = modalQty + change;
+            if (newQty >= 1) {
+                modalQty = newQty;
+                document.getElementById('modal-qty').textContent = modalQty;
+                const product = catalog[currentModalCategory].find(p => p.id === currentModalProductId);
+                document.getElementById('modal-price').textContent = formatter.format(product.price * modalQty);
+            }
+        }
+
+        function addToCartFromModal() {
+            const prod = catalog[currentModalCategory].find(p => p.id === currentModalProductId); const exist = cart.find(i => i.id === currentModalProductId);
+            if(exist) exist.qty += modalQty; else cart.push({...prod, qty: modalQty});
+            saveCart(); updateCartUI(); closeProductModal(); showToast(`${prod.name} agregado`); toggleCart(true);
+        }
+
+        // --- CART LOGIC ---
+        function addToCart(id, cat) {
+            const prod = catalog[cat].find(p => p.id === id); const exist = cart.find(i => i.id === id);
+            if(exist) exist.qty++; else cart.push({...prod, qty: 1});
+            
+            saveCart(); 
+            updateCartUI(); 
+            showToast(`${prod.name} agregado`);
+            toggleCart(true);
+        }
+
+        function updateCartItem(id, change) {
+            const idx = cart.findIndex(i => i.id === id);
+            if(idx > -1) {
+                cart[idx].qty += change;
+                if(cart[idx].qty <= 0) cart.splice(idx, 1);
+            }
+            saveCart(); updateCartUI();
+        }
+
+        function saveCart() { localStorage.setItem('cart_rl_cop', JSON.stringify(cart)); }
+
+        function updateCartUI() {
+            const container = document.getElementById('cart-items');
+            const totalEl = document.getElementById('cart-total');
+            const badge = document.getElementById('cart-count');
+            let total = 0, count = 0;
+            
+            if(cart.length === 0) {
+                container.innerHTML = `<div class="text-center py-10 text-gray-400">Carrito vacío</div>`;
+                badge.classList.add('hidden');
+            } else {
+                container.innerHTML = cart.map(item => {
+                    total += item.price * item.qty;
+                    count += item.qty;
+                    return `
+                        <div class="flex gap-4 border-b border-gray-200 pb-3 items-center bg-white p-3 rounded shadow-sm">
+                            <div class="w-14 h-14 bg-gray-100 flex-shrink-0"><img src="${item.image}" class="w-full h-full object-cover"></div>
+                            <div class="flex-grow">
+                                <h4 class="font-bold text-sm text-navy uppercase">${item.name}</h4>
+                                <div class="flex justify-between items-center mt-1">
+                                    <div class="flex items-center border border-gray-300 rounded bg-gray-50">
+                                        <button class="px-2 text-sm hover:bg-gray-200" onclick="updateCartItem(${item.id}, -1)">-</button>
+                                        <span class="px-2 text-sm font-bold">${item.qty}</span>
+                                        <button class="px-2 text-sm hover:bg-gray-200" onclick="updateCartItem(${item.id}, 1)">+</button>
+                                    </div>
+                                    <span class="font-bold text-sm text-navy">${formatter.format(item.price * item.qty)}</span>
+                                </div>
+                            </div>
+                        </div>`;
+                }).join('');
+                badge.textContent = count;
+                badge.classList.remove('hidden');
+                badge.classList.add('flex');
+            }
+            totalEl.textContent = formatter.format(total);
+        }
+
+        // --- WHATSAPP CHECKOUT ---
+        function checkoutWhatsApp() {
+            if (cart.length === 0) { showToast("🛒 Tu carrito está vacío"); return; }
+            const phone = "573001234567"; 
+            let msg = "Hola Rueda Libre! 🤘\nQuiero realizar el siguiente pedido:\n\n";
+            cart.forEach(i => { msg += `▪️ ${i.qty}x *${i.name}* (${formatter.format(i.price * i.qty)})\n`; });
+            const total = cart.reduce((a, i) => a + (i.price * i.qty), 0);
+            msg += `\n💰 *TOTAL A PAGAR: ${formatter.format(total)}*`;
+            msg += "\n\nQuedo atento a los datos de envío. ¡Gracias!";
+            window.open(`https://api.whatsapp.com/send?phone=${phone}&text=${encodeURIComponent(msg)}`, '_blank');
+        }
+
+        function toggleCart(show) {
+            const sb = document.getElementById('cart-sidebar'); const ov = document.getElementById('cart-overlay');
+            if(show) { sb.classList.remove('translate-x-full'); ov.classList.remove('hidden'); setTimeout(()=>ov.classList.remove('opacity-0'),10); }
+            else { sb.classList.add('translate-x-full'); ov.classList.add('opacity-0'); setTimeout(()=>ov.classList.add('hidden'),300); }
+        }
+
+        function changeSection(id) {
+            document.querySelectorAll('.view-section').forEach(s => s.classList.add('hidden'));
+            document.getElementById(`section-${id}`).classList.remove('hidden');
+            document.getElementById('mobile-menu').classList.add('-translate-x-full');
+            window.scrollTo({top:0, behavior:'smooth'});
+        }
+        
+        function toggleMobileShop() {
+            const list = document.getElementById('mobile-shop-list');
+            const arrow = document.getElementById('mobile-shop-arrow');
+            
+            if (list.classList.contains('hidden')) {
+                list.classList.remove('hidden');
+                arrow.classList.add('rotate-180');
+            } else {
+                list.classList.add('hidden');
+                arrow.classList.remove('rotate-180');
+            }
+        }
+        
+        function closePromo() {
+            const promo = document.getElementById('promo-card');
+            if(promo) promo.style.transform = 'translateY(150%)';
+        }
+
+        function subscribeNewsletter() {
+            const email = document.getElementById('newsletter-email').value;
+            if (email) {
+                showToast("¡Gracias por suscribirte!");
+                document.getElementById('newsletter-email').value = "";
+            }
+        }
+
+        function clearSearch() {
+            document.getElementById('search-input').value = '';
+            filterProducts();
+        }
+
+        // Keydown listener for Modal Escape
+        window.addEventListener('keydown', function(event) {
+            if (event.key === "Escape") {
+                const modal = document.getElementById('product-modal');
+                if (!modal.classList.contains('hidden')) {
+                    closeProductModal();
+                }
+            }
+        });
+
+        document.getElementById('cart-button').addEventListener('click', () => toggleCart(true));
+        document.getElementById('cart-overlay').addEventListener('click', () => toggleCart(false));
+        document.getElementById('mobile-menu-btn').addEventListener('click', () => document.getElementById('mobile-menu').classList.remove('-translate-x-full'));
+        document.getElementById('close-mobile-menu').addEventListener('click', () => document.getElementById('mobile-menu').classList.add('-translate-x-full'));
+
+        window.onload = initApp;
+    </script>
+</body>
+</html>
